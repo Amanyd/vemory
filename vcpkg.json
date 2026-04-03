@@ -1,0 +1,16 @@
+{
+  "name": "vemory",
+  "version": "1.0.0",
+  "description": "Fast local semantic code search for Neovim",
+  "homepage": "https://github.com/amanyd/vemory",
+  "license": "MIT",
+  "dependencies": [
+    "openssl",
+    "simdjson",
+    {
+      "name": "sqlite3",
+      "features": ["fts5"]
+    }
+  ],
+  "builtin-baseline": "66c0373dc7fca549e5803087b9487edfe3aca0a1"
+}

@@ -1,0 +1,27 @@
+# Build
+build/
+cmake-build-*/
+CMakeFiles/
+compile_commands.json
+
+# Dependencies
+external/
+vcpkg_installed/
+
+# Models (auto-downloaded by CMake)
+models/
+
+# Runtime
+.vemory.db
+
+# IDE / Editor
+.cache/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
