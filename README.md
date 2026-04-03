@@ -107,27 +107,6 @@ Add vemory as a CodeCompanion extension in your config:
 
 - **Manual injection** -- call `:VemoryDebugCC` to check integration status, or use `require("vemory.codecompanion").inject_context("your query")` from Lua.
 
-### How it works under the hood
-
-```
-You open a CodeCompanion chat
-    |
-    v
-vemory reads your current buffer (lines around cursor)
-    |
-    v
-Embeds that text locally via ONNX Runtime
-    |
-    v
-Searches SQLite vector index (hybrid RRF)
-    |
-    v
-Top 6 code snippets injected as hidden system message
-    |
-    v
-LLM now has relevant codebase context
-```
-
 ## Lua API
 
 ```lua
@@ -150,17 +129,6 @@ vemory.stats(function(res)
 end)
 
 vemory.stop()
-```
-
-## Architecture
-
-```
-Neovim (Lua)  <--JSON over stdio-->  vemory daemon (C++20)
-                                      |
-                                      +-- Scanner (git ls-files / fallback walk)
-                                      +-- Chunker (tree-sitter AST parsing)
-                                      +-- Embedder (ONNX Runtime, all-MiniLM-L6-v2)
-                                      +-- Database (SQLite + sqlite-vec + FTS5)
 ```
 
 ## License
